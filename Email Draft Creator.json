@@ -1,0 +1,166 @@
+{
+  "name": "Email Draft Creator",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -304,
+        -16
+      ],
+      "id": "cac40a7e-6b3c-43dd-9606-a0d0d10c28e8",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YHjQypokZjfw1eJy",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a reply to the following email, that add it as a draft to the email thread:\n\n<email>\nfrom :{{ $json.From }}\nsubject :{{ $json.Subject }}\nbody :{{ $json.snippet }}\n</email>",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -96,
+        -16
+      ],
+      "id": "c917177b-ec80-45cc-a65a-991447b8cd0d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        176
+      ],
+      "id": "ac28dd04-c581-49dd-bb3c-2c121c676b48",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "NTnC0qlsIH1N2NXw",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ $fromAI('subject') }}",
+        "message": "={{ $fromAI('body') }}",
+        "options": {
+          "threadId": "={{ $json.threadId }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        176,
+        192
+      ],
+      "id": "6181d9c3-ed94-41bd-95cf-1976a14d37ea",
+      "name": "Draft Generator",
+      "webhookId": "4c133e3b-9b88-4694-9f84-ae55d384d5e7",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YHjQypokZjfw1eJy",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Gmail Trigger": [
+      {
+        "json": {
+          "id": "1991ffdc2605007e",
+          "threadId": "1991ffdc2605007e",
+          "snippet": "Hi Team, This is a reminder for tomorrow&#39;s project update meeting at 10:00 AM in the conference room. Please be prepared with your weekly progress reports. Thanks, Keerthik",
+          "payload": {
+            "mimeType": "multipart/alternative"
+          },
+          "sizeEstimate": 6107,
+          "historyId": "6697",
+          "internalDate": "1757178335000",
+          "labels": [
+            {
+              "id": "INBOX",
+              "name": "INBOX"
+            },
+            {
+              "id": "CATEGORY_PERSONAL",
+              "name": "CATEGORY_PERSONAL"
+            }
+          ],
+          "From": "Keerthik <keerthikcoorgdu@gmail.com>",
+          "Subject": "Meeting Reminder",
+          "To": "keeru830@gmail.com"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Generator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f7b83c66-ceb2-44c8-830b-1191a65531a2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "649888a643b351be87f7be6c01c8cb01e78dc748500aee2ce6f4ecabdb18fddc"
+  },
+  "id": "Wfg3E9dqDbTBNRWq",
+  "tags": []
+}
