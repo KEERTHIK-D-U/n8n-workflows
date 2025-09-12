@@ -1,0 +1,452 @@
+{
+  "name": "DK24 Form Submission",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "DK24 ",
+        "formDescription": "Hey! Are you interested to be a part of DK24 ",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Contact",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Age",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Are you interested to be a part of DK24",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  },
+                  {
+                    "option": "Yet to decide"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1cb0580c-6ca6-4d4a-8d0d-c0b69e05be5e",
+      "name": "On form submission",
+      "webhookId": "07711b92-bc89-49f9-b9f3-3c6e0cd12136"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "19PATxfBg6ZMzMJYWrJPDdUF91ha6HKId1C9ifiVwtGQ",
+          "mode": "list",
+          "cachedResultName": "DK24",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19PATxfBg6ZMzMJYWrJPDdUF91ha6HKId1C9ifiVwtGQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19PATxfBg6ZMzMJYWrJPDdUF91ha6HKId1C9ifiVwtGQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Email": "={{ $json.Email }}",
+            "Contact Num": "={{ $json.Contact }}",
+            "Age": "={{ $json.Age }}",
+            "Are you Intrersted": "={{ $json['Are you interested to be a part of DK24'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Contact Num",
+              "displayName": "Contact Num",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Age",
+              "displayName": "Age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Are you Intrersted",
+              "displayName": "Are you Intrersted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "4d51d7cf-d343-4e11-9e54-cf480af328d5",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nSyCghVYcIRotfYV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['Are you Intrersted'] }}",
+                    "rightValue": "No",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a6a1fc7c-b303-4cb9-bdc8-77b3919e4905"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "357770f5-8f6c-4c38-8dc8-97d0ea78c36c",
+                    "leftValue": "={{ $json['Are you Intrersted'] }}",
+                    "rightValue": "Yes",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e97535ee-1a89-4b48-b0a5-b7a0f6c83a2a",
+                    "leftValue": "={{ $json['Are you Intrersted'] }}",
+                    "rightValue": "Yet to decide",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "aa46533b-cec3-40b3-b5e7-ce47ba2f31c5",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Append row in sheet').item.json.Email }}",
+        "subject": "Thank you for your Response",
+        "emailType": "text",
+        "message": "=Hello {{ $('Append row in sheet').item.json.Name }},\nThank you filling out the form.\nWe would like you to join our DK24 community \nPlease follow this link to join our community ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        -176
+      ],
+      "id": "e2709927-7973-4771-9964-bdd18ca0df3b",
+      "name": "Send a message",
+      "webhookId": "abc95129-2696-415f-bdc4-ffd82f97515a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "j4xWhDSQflsI4hgn",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json.Email }}",
+        "subject": "Thank you for filling out the form",
+        "emailType": "text",
+        "message": "=Hi {{ $('On form submission').item.json.Name }},\nSo we got your response it seems like you were not intrested to join our community \nDo you have any specific reasons or any clarification is required.\nPlease reach out to us. if you have chaged your mind you are always welcome.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        784,
+        16
+      ],
+      "id": "bc92adcd-a740-4ced-8d62-f38e8f5609c3",
+      "name": "Send a message1",
+      "webhookId": "1098c131-d471-4759-8224-92e9f0bdf46d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "j4xWhDSQflsI4hgn",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json.Email }}",
+        "subject": "Thank you for filling the form",
+        "message": "=Hi  {{ $('On form submission').item.json.Name }},\n\n\nSo as per your response you are still in a confused mind to join the comminuty or not.... If you need any clarification please reach out us we would like to clear your confusion.\n\n\n\nThank You.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        208
+      ],
+      "id": "70311134-09a9-4f42-b9b2-dad4ef80ef89",
+      "name": "Send a message2",
+      "webhookId": "d3cfc485-09de-4fc7-8926-f924708b6d53",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "j4xWhDSQflsI4hgn",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1200,
+        16
+      ],
+      "id": "678899ea-4c22-4f6c-8653-8f46a42ec204",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "sendTo": "keerthikcoorgdu@gmail.com",
+        "subject": "Response of the form",
+        "emailType": "text",
+        "message": "=Hello {{ $('Append row in sheet').item.json.Name }} has filled the form,\nThe response is\nName:{{ $('Append row in sheet').item.json.Name }}\nEmail: {{ $('Append row in sheet').item.json.Email }}\nContcat num:{{ $('Append row in sheet').item.json['Contact Num'] }}\nage:{{ $('Append row in sheet').item.json.Age }}\nAre you intresed: {{ $('Append row in sheet').item.json['Are you Intrersted'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1408,
+        16
+      ],
+      "id": "afed8563-e84e-4c40-8425-3a9163fb7eac",
+      "name": "Send a message3",
+      "webhookId": "cad05722-1074-4676-b78a-1d397d14070a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "j4xWhDSQflsI4hgn",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Send a message2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "0a490774-d11e-41dd-9548-a40780cdc74d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e048539d4e741d7bdbb215aea85c005402fd2aced9656f3d6146e7b02e5dbfa2"
+  },
+  "id": "x0SmAN0tFDnfVJSt",
+  "tags": []
+}
